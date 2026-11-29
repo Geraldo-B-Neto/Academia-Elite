@@ -1,0 +1,280 @@
+.plans {
+  padding-top: 56px;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  padding: 0 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--color-green);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.heading {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.subheading {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  line-height: 19px;
+  max-width: 500px;
+}
+
+.list {
+  display: grid;
+  gap: 36px;
+  max-width: 440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.item {
+  display: block;
+}
+
+.planLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Card: moldura com borda verde + foto sobreposta à esquerda */
+.plan {
+  position: relative;
+  height: 156px;
+  transition: transform var(--transition);
+}
+
+.planLink:hover .plan {
+  transform: translateY(-4px);
+}
+
+.frame {
+  position: absolute;
+  inset: 0 10px 0 75px;
+  border: 1px solid var(--color-olive);
+  border-radius: var(--radius-plan);
+  background: rgba(26, 30, 25, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.planLink:hover .frame {
+  border-color: var(--color-green);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  padding: 3px 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #050704;
+  background: var(--color-green);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 10px rgba(140, 198, 0, 0.5);
+}
+
+.photoWrapper {
+  position: absolute;
+  top: 19px;
+  left: 15px;
+  width: 125px;
+  height: 118px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(140, 198, 0, 0.25);
+  transition: transform var(--transition);
+}
+
+.planLink:hover .photoWrapper {
+  transform: scale(1.03);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  position: absolute;
+  top: 18px;
+  left: 150px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.name {
+  color: var(--color-green);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(140, 198, 0, 0.25);
+}
+
+.benefit {
+  max-width: 190px;
+  margin-top: 8px;
+  color: #bfbfbc;
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 12.5px;
+  letter-spacing: 0.03em;
+}
+
+.modalities {
+  position: absolute;
+  top: 100px;
+  left: 148px;
+  right: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.modality {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #c0c1be;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 16px;
+}
+
+.icon img {
+  width: 27px;
+  height: 16px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+}
+
+.modalityLabel {
+  white-space: nowrap;
+}
+
+/* ========================================================
+   DESKTOP VERSION (min-width: 860px)
+   ======================================================== */
+@media (min-width: 860px) {
+  .plans {
+    padding-top: 80px;
+  }
+
+  .heading {
+    font-size: 34px;
+    line-height: 42px;
+  }
+
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1200px;
+    gap: 24px;
+    padding-inline: 32px;
+  }
+
+  .plan {
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(26, 30, 25, 0.75);
+    border: 1px solid var(--color-olive);
+    border-radius: var(--radius-plan);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .planLink:hover .plan {
+    border-color: var(--color-green);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Reset absolute frames for desktop */
+  .frame {
+    display: none;
+  }
+
+  .badge {
+    top: -11px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .photoWrapper {
+    position: static;
+    width: 100%;
+    height: 140px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+
+  .body {
+    position: static;
+    width: 100%;
+  }
+
+  .name {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .benefit {
+    max-width: 100%;
+    font-size: 11.5px;
+    line-height: 16px;
+    margin-top: 8px;
+    min-height: 48px;
+  }
+
+  .modalities {
+    position: static;
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .modality {
+    font-size: 10px;
+  }
+}

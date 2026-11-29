@@ -1,0 +1,414 @@
+.page {
+  padding-bottom: 8px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(78svh, 620px);
+  padding: 20px 16px 36px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 4, 0.55) 0%, rgba(5, 7, 4, 0.7) 45%, var(--color-bg) 100%),
+    radial-gradient(80% 60% at 20% 100%, rgba(58, 90, 4, 0.35), transparent 70%);
+}
+
+.heroInner {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.breadcrumb {
+  position: absolute;
+  top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: var(--color-text-soft);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-green);
+}
+
+.breadcrumb [aria-current] {
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(140, 198, 0, 0.4);
+  border-radius: var(--radius-pill);
+  background: rgba(5, 7, 4, 0.5);
+  color: var(--color-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 12px;
+  font-size: 44px;
+  line-height: 46px;
+  text-transform: uppercase;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+.headline {
+  max-width: 520px;
+  margin-top: 12px;
+  color: var(--color-text-soft);
+  font-size: 17px;
+  line-height: 25px;
+}
+
+.heroActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.heroCta {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ---------- Seções ---------- */
+.section {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 44px 16px 0;
+}
+
+.sectionTitle {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 30px;
+  text-transform: uppercase;
+}
+
+.sectionLead {
+  margin: -6px 0 20px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.aboutGrid {
+  display: grid;
+  gap: 24px;
+}
+
+.lead {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25px;
+}
+
+.text {
+  margin-top: 14px;
+  color: var(--color-text-soft);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.benefitsCard {
+  padding: 24px 20px;
+  border: 1px solid rgba(140, 198, 0, 0.3);
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, rgba(58, 90, 4, 0.22), rgba(28, 31, 27, 0.7) 55%);
+  box-shadow: var(--shadow-card);
+}
+
+.benefitsTitle {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.benefits {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 21px;
+}
+
+.benefitIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+  border-radius: 50%;
+  background: var(--color-green);
+  color: #050704;
+}
+
+/* Outras modalidades */
+.others {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.other {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 92px;
+  padding: 10px;
+  border: 1px solid rgba(140, 198, 0, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  isolation: isolate;
+}
+
+.other img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.other::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 7, 4, 0.15), rgba(5, 7, 4, 0.9));
+}
+
+.other:hover img {
+  transform: scale(1.06);
+}
+
+.otherArrow {
+  flex-shrink: 0;
+  color: var(--color-green);
+}
+
+/* Responsáveis */
+.team {
+  display: grid;
+  gap: 12px;
+}
+
+.member {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(28, 31, 27, 0.7);
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.member:hover {
+  border-color: rgba(140, 198, 0, 0.55);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.memberPhoto {
+  display: block;
+  background: linear-gradient(180deg, #232821, #10130f);
+}
+
+.memberPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.memberInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px;
+}
+
+.memberRole {
+  color: var(--color-green);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.memberName {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 21px;
+  text-transform: uppercase;
+}
+
+.memberSpecialties {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}
+
+.memberMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--transition), gap var(--transition);
+}
+
+.member:hover .memberMore {
+  color: var(--color-green);
+  gap: 10px;
+}
+
+/* ========================================================
+   DESKTOP (min-width: 768px)
+   ======================================================== */
+@media (min-width: 768px) {
+  .hero {
+    padding: 32px 32px 56px;
+  }
+
+  .breadcrumb {
+    top: 32px;
+  }
+
+  .title {
+    font-size: 72px;
+    line-height: 74px;
+  }
+
+  .headline {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .heroActions {
+    flex-direction: row;
+  }
+
+  .heroCta {
+    width: auto;
+    min-width: 240px;
+  }
+
+  .section {
+    padding: 72px 32px 0;
+  }
+
+  .sectionTitle {
+    font-size: 32px;
+    line-height: 38px;
+    margin-bottom: 20px;
+  }
+
+  .aboutGrid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .lead {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .benefitsCard {
+    padding: 32px 28px;
+  }
+
+  .others .other {
+    height: 130px;
+    padding: 16px;
+    font-size: 15px;
+  }
+
+  .team {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .member {
+    grid-template-columns: 150px 1fr;
+    min-height: 162px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .member {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .memberPhoto {
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,0 +1,245 @@
+.footer {
+  margin-top: 40px;
+  background: #090c08;
+  border-top: 1px solid rgba(140, 198, 0, 0.2);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+  padding: 44px 20px 32px;
+}
+
+.container {
+  max-width: 440px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.brandSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  display: inline-block;
+  margin-bottom: 14px;
+  transition: transform var(--transition);
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+.logo img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.about {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+  max-width: 340px;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(140, 198, 0, 0.3) 50%,
+    transparent 100%
+  );
+  margin: 28px 0;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  text-align: center;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.colTitle {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-green);
+  margin-bottom: 12px;
+}
+
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 290px;
+}
+
+.hoursItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.hoursDays {
+  color: #ededed;
+}
+
+.hoursTime {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.linksList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  max-width: 320px;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-green);
+}
+
+.addressText {
+  color: var(--color-text-soft);
+  font-size: 12.5px;
+  line-height: 17px;
+  max-width: 280px;
+  margin-bottom: 14px;
+}
+
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.contactBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: rgba(140, 198, 0, 0.1);
+  border: 1px solid rgba(140, 198, 0, 0.3);
+  border-radius: var(--radius-pill);
+  color: var(--color-green);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.contactBtn:hover {
+  background: rgba(140, 198, 0, 0.2);
+  border-color: var(--color-green);
+}
+
+.socialLink {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.socialLink:hover {
+  color: var(--color-text);
+}
+
+.bottomBar {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.copy {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.subcopy {
+  font-size: 10px;
+  color: #6a6b68;
+}
+
+/* ========================================================
+   DESKTOP VERSION (min-width: 860px)
+   ======================================================== */
+@media (min-width: 860px) {
+  .footer {
+    padding: 60px 40px 36px;
+  }
+
+  .container {
+    max-width: 1200px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr 1.3fr;
+    gap: 40px;
+    text-align: left;
+  }
+
+  .brandSection {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .col {
+    align-items: flex-start;
+  }
+
+  .hoursList {
+    max-width: 100%;
+  }
+
+  .linksList {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .addressText {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .contactLinks {
+    align-items: flex-start;
+  }
+
+  .bottomBar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+  }
+}

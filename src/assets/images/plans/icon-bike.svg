@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 16" fill="none" stroke="#b4b5b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Rear wheel -->
+  <circle cx="6" cy="11" r="3.5" />
+  <!-- Front wheel -->
+  <circle cx="21" cy="11" r="3.5" />
+  <!-- Pedal center -->
+  <circle cx="12" cy="11" r="1" fill="#8cc600" stroke="none" />
+  <!-- Frame -->
+  <path d="M6 11l5-6.5h2l4 6.5M12 11l2-6.5M6 11h6" />
+  <!-- Handlebars -->
+  <path d="M16 3h2l2 2" />
+  <!-- Seat -->
+  <path d="M9.5 4.5h3" stroke-width="1.6" />
+</svg>

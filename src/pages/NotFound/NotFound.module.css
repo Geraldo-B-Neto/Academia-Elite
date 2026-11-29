@@ -1,0 +1,46 @@
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 60svh;
+  justify-content: center;
+  padding: 64px 16px;
+  text-align: center;
+}
+
+.code {
+  color: rgba(140, 198, 0, 0.25);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.text {
+  max-width: 340px;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  margin-top: 28px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-olive);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: #4a7205;
+}
