@@ -1,0 +1,140 @@
+.manifesto {
+  padding: 56px 20px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-green);
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  background: rgba(140, 198, 0, 0.08);
+  border: 1px solid rgba(140, 198, 0, 0.25);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.tagDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-green);
+  box-shadow: 0 0 8px var(--color-green);
+}
+
+.revealed .eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.title {
+  max-width: 360px;
+  margin-inline: auto;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  word-break: break-word;
+}
+
+/* Mask wrapper so the words appear from underneath */
+.wordWrapper {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  margin-right: 0.22em;
+}
+
+.word {
+  display: inline-block;
+  transform: translateY(115%) rotate(3deg);
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+.revealed .word {
+  transform: translateY(0) rotate(0);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.highlight {
+  color: var(--color-green);
+  text-shadow: 0 0 16px rgba(140, 198, 0, 0.45);
+  position: relative;
+}
+
+.divider {
+  position: relative;
+  width: 80px;
+  height: 3px;
+  margin-top: 24px;
+}
+
+.dividerLine {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-bar);
+  box-shadow: 0 0 12px rgba(140, 198, 0, 0.5);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity 0.6s ease 0.6s, transform 0.6s ease 0.6s;
+}
+
+.revealed .dividerLine {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ========================================================
+   DESKTOP VERSION (min-width: 768px)
+   ======================================================== */
+@media (min-width: 768px) {
+  .manifesto {
+    padding: 90px 20px 40px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    padding: 7px 16px;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    max-width: 860px;
+    font-size: 46px;
+    line-height: 56px;
+  }
+
+  .divider {
+    width: 120px;
+    height: 4px;
+    margin-top: 36px;
+  }
+}

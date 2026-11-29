@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(58, 90, 4, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(140, 198, 0, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 15% 70%, rgba(58, 90, 4, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(58, 90, 4, 0.1) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+ul,
+address {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Compensa o header fixo ao rolar até uma âncora */
+section[id],
+[id='responsaveis'] {
+  scroll-margin-top: 84px;
+}
+
+/* Coluna do layout: mobile-first com transição fluida para desktop */
+.page {
+  width: 100%;
+  margin-inline: auto;
+  overflow-x: clip;
+  position: relative;
+  background: var(--color-bg);
+}
+
+@media (max-width: 767px) {
+  .page {
+    max-width: 480px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+  }
+}
+
+.accent {
+  color: var(--color-green);
+  text-shadow: 0 0 14px rgba(140, 198, 0, 0.35);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scroll Entrance Animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-on-scroll[style*="--stagger"] {
+  transition-delay: calc(var(--stagger, 0) * 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

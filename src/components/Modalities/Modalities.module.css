@@ -1,0 +1,243 @@
+.modalities {
+  padding-top: 56px;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  padding: 0 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--color-green);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.heading {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  max-width: 480px;
+}
+
+.subheading {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  line-height: 19px;
+  max-width: 460px;
+}
+
+.list {
+  display: grid;
+  gap: 36px;
+  max-width: 440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 250px;
+  transition: transform var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.media {
+  position: relative;
+  height: 202px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(140, 198, 0, 0.2);
+}
+
+.card:hover .media {
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(140, 198, 0, 0.5);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .media img {
+  transform: scale(1.05);
+}
+
+.mediaOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 4, 0.2) 0%,
+    rgba(5, 7, 4, 0.6) 40%,
+    rgba(5, 7, 4, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  inset: 0 0 auto;
+  top: 60px;
+  z-index: 2;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+/* Floating frosted card with shadow box */
+.descriptionCard {
+  position: absolute;
+  top: 135px;
+  left: 14px;
+  right: 14px;
+  min-height: 100px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  background: rgba(22, 26, 21, 0.93);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-olive);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card), var(--shadow-inset);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.card:hover .descriptionCard {
+  border-color: var(--color-green);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.description {
+  color: #ededed;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.cta {
+  width: 220px;
+  margin-top: 24px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* O link do título se estende sobre todo o card */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.card:has(.cardLink:focus-visible) .media {
+  box-shadow: var(--focus-ring);
+}
+
+.details {
+  margin-top: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: rgba(140, 198, 0, 0.5);
+  text-underline-offset: 4px;
+  transition: color var(--transition);
+}
+
+.details:hover {
+  color: var(--color-green);
+}
+
+/* ========================================================
+   DESKTOP VERSION (min-width: 768px & 1100px)
+   ======================================================== */
+@media (min-width: 768px) {
+  .modalities {
+    padding-top: 80px;
+  }
+
+  .heading {
+    font-size: 34px;
+    line-height: 42px;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 840px;
+    gap: 36px 28px;
+    padding-inline: 24px;
+  }
+
+  .card {
+    max-width: 100%;
+    height: 255px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1240px;
+    gap: 24px;
+    padding-inline: 32px;
+  }
+
+  .title {
+    font-size: 26px;
+    top: 55px;
+  }
+
+  .cta {
+    width: 100%;
+    max-width: 240px;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Vídeos grandes (adicione manualmente via Git LFS se quiser versionar)
+public/videos/
+src/assets/images/videos/
