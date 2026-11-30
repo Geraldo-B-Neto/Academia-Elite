@@ -3,6 +3,5 @@ dist
 *.local
 .DS_Store
 
-# Vídeos grandes (adicione manualmente via Git LFS se quiser versionar)
-public/videos/
+# Cópias dos vídeos (os usados pelo site estão em public/videos/)
 src/assets/images/videos/
